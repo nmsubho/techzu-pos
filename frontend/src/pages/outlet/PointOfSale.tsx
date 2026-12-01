@@ -8,7 +8,7 @@ import {
     cardClass,
     cx,
 } from '../../lib/styles';
-import { useOutlets } from '../../context/OutletsContext';
+import { useOutlets } from '../../context/outlets';
 import { useAsync } from '../../hooks/useAsync';
 import { formatDateTime, money, newIdempotencyKey } from '../../lib/format';
 

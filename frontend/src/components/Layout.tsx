@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { useOutlets } from '../context/OutletsContext';
+import { useOutlets } from '../context/outlets';
 import { cx } from '../lib/styles';
 
 const navClass = ({ isActive }: { isActive: boolean }) =>

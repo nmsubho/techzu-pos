@@ -15,7 +15,7 @@ import {
     tableClass,
     twoColClass,
 } from '../../lib/styles';
-import { useOutlets } from '../../context/OutletsContext';
+import { useOutlets } from '../../context/outlets';
 
 const Outlets = () => {
     const { outlets, error, reload } = useOutlets();

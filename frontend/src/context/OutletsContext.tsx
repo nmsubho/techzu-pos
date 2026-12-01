@@ -1,16 +1,7 @@
-import { createContext, useContext, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { api } from '../api/client';
-import type { Outlet } from '../api/types';
 import { useAsync } from '../hooks/useAsync';
-
-interface OutletsContextValue {
-    outlets: Outlet[];
-    loading: boolean;
-    error: string | null;
-    reload: () => Promise<void>;
-}
-
-const OutletsContext = createContext<OutletsContextValue | null>(null);
+import { OutletsContext } from './outlets';
 
 export const OutletsProvider = ({ children }: { children: ReactNode }) => {
     const { data, loading, error, reload } = useAsync(() => api.outlets.list(), []);
@@ -19,10 +10,4 @@ export const OutletsProvider = ({ children }: { children: ReactNode }) => {
             {children}
         </OutletsContext.Provider>
     );
-};
-
-export const useOutlets = () => {
-    const value = useContext(OutletsContext);
-    if (!value) throw new Error('useOutlets must be used inside OutletsProvider');
-    return value;
 };

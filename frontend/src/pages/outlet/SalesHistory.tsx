@@ -11,12 +11,16 @@ import {
     numClass,
     tableClass,
 } from '../../lib/styles';
-import { useOutlets } from '../../context/OutletsContext';
+import { useOutlets } from '../../context/outlets';
 import { useAsync } from '../../hooks/useAsync';
 import { formatDateTime, money } from '../../lib/format';
 
 const SalesHistory = () => {
     const outletId = Number(useParams().outletId);
+    return <OutletSalesHistory key={outletId} outletId={outletId} />;
+};
+
+const OutletSalesHistory = ({ outletId }: { outletId: number }) => {
     const outlet = useOutlets().outlets.find((o) => o.id === outletId);
     const [page, setPage] = useState(1);
     const [range, setRange] = useState({ from: '', to: '' });
@@ -74,11 +78,15 @@ const SalesHistory = () => {
                                         onClick={() => toggle(sale)}
                                     >
                                         <td>
-                                            <span className={cx(codeClass, 'font-semibold')}>{sale.receiptCode}</span>
+                                            <span className={cx(codeClass, 'font-semibold')}>
+                                                {sale.receiptCode}
+                                            </span>
                                         </td>
                                         <td>{formatDateTime(sale.createdAt)}</td>
                                         <td className={numClass}>{sale.itemCount}</td>
-                                        <td className={cx(numClass, 'font-semibold')}>{money(sale.totalAmount)}</td>
+                                        <td className={cx(numClass, 'font-semibold')}>
+                                            {money(sale.totalAmount)}
+                                        </td>
                                     </tr>
                                     {expanded?.id === sale.id && (
                                         <tr className="[&>td]:bg-surface-alt">

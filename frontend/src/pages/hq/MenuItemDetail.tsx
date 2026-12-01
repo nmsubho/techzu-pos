@@ -18,7 +18,7 @@ import {
     tableClass,
     twoColClass,
 } from '../../lib/styles';
-import { useOutlets } from '../../context/OutletsContext';
+import { useOutlets } from '../../context/outlets';
 import { useAsync } from '../../hooks/useAsync';
 import { money, stockTone } from '../../lib/format';
 

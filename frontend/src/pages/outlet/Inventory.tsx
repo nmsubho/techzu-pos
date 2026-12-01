@@ -15,7 +15,7 @@ import {
     numClass,
     tableClass,
 } from '../../lib/styles';
-import { useOutlets } from '../../context/OutletsContext';
+import { useOutlets } from '../../context/outlets';
 import { useAsync } from '../../hooks/useAsync';
 import { formatDateTime, stockTone } from '../../lib/format';
 
@@ -92,6 +92,10 @@ const AdjustRow = ({
 
 const Inventory = () => {
     const outletId = Number(useParams().outletId);
+    return <OutletInventory key={outletId} outletId={outletId} />;
+};
+
+const OutletInventory = ({ outletId }: { outletId: number }) => {
     const outlet = useOutlets().outlets.find((o) => o.id === outletId);
     const inventory = useAsync(() => api.outlets.inventory(outletId), [outletId]);
     const movements = useAsync(() => api.outlets.movements(outletId), [outletId]);
